@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 52" fill="none">
+ <defs>
+  <linearGradient id="foil" x1=".12" x2=".85" y1="0" y2="1">
+   <stop stop-color="#855119"/><stop offset=".3" stop-color="#d49532"/><stop offset=".45" stop-color="#edc06a"/><stop offset=".65" stop-color="#a76d22"/><stop offset="1" stop-color="#c4842a"/>
+  </linearGradient>
+  <g id="two">
+   <path d="M0 11C1 2 8-1 15 0 23 1 26 8 23 15 20 21 12 25 4 32H18Q22 32 24 27L23 36H0V34C7 27 19 17 19 10 19 0 6-1 4 8L4 12Z"/>
+  </g>
+  <g id="glitter">
+   <path d="M0-10Q1-1 7 0 1 1 0 10-1 1-7 0-1-1 0-10"/>
+  </g>
+ </defs>
+ <g fill="url(#foil)">
+  <use href="#two" x="36" y="8"/><use href="#two" x="104" y="8"/>
+  <path d="M135 8H160v2q-14 19-16 34h-5q3-14 17-32h-14q-5 0-7 6h-1Z"/>
+  <use href="#glitter" x="16" y="29"/><use href="#glitter" transform="translate(25 14) scale(.52)"/>
+  <use href="#glitter" x="181" y="21"/><use href="#glitter" transform="translate(172 36) scale(.55)"/>
+ </g>
+ <g transform="translate(82 26)">
+  <circle r="18" fill="#0c305c" stroke="url(#foil)" stroke-width="2.2"/>
+  <circle r="14.6" stroke="#fae3ac" stroke-dasharray="1.15 6.49" stroke-width="3.5"/>
+  <path d="M0-11V0L-6-7" stroke="#fff0bc" stroke-linecap="round" stroke-width="2"/>
+  <circle r="1.9" fill="#f8cc72"/>
+ </g>
+ <g fill="#d09c51"><circle cx="4" cy="20" r="1.5"/><circle cx="194" cy="31" r="2"/><circle cx="28" cy="38" r="1.6"/><circle cx="167" cy="13" r="1.4"/></g>
+</svg>

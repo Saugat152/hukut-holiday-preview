@@ -1,0 +1,357 @@
+﻿html:has(.greeting[open]) {overflow:hidden}
+.theme-switch {
+  align-self:center;
+  display:grid;
+  justify-items:center;
+  gap:4px;
+  padding:6px 5px 5px;
+  width:56px;
+  border:1px solid #dae2ef;
+  border-radius:17px;
+  background:#fff;
+  color:#173058;
+  box-shadow:0 3px 12px #081f4230;
+  font:600 11px/1.2 Geist,sans-serif;
+}
+.theme-track {
+  width:42px;
+  padding:3px;
+  border-radius:20px;
+  background:#8493a9;
+  box-shadow:inset 0 1px 3px #06193947;
+}
+.theme-track span {
+  display:block;
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:white;
+  box-shadow:0 1px 3px #06193952;
+}
+.theme-switch[aria-checked="true"] {
+  background:linear-gradient(150deg,#143869,#061939);
+  border-color:#eac27c;
+  color:#ffe7b8;
+}
+.theme-switch[aria-checked="true"] .theme-track {background:#14846c}
+.theme-switch[aria-checked="true"] .theme-track span {
+  transform:translateX(20px);
+  background:linear-gradient(130deg,#fff9de,#f8cb7d);
+}
+.theme-switch:focus-visible {outline:3px solid #447bda;outline-offset:2px}
+.theme-switch:hover {filter:brightness(1.1)}
+.greeting-sign {
+  position:relative;
+  align-self:center;
+  display:grid;
+  place-content:center;
+  width:54px;
+  height:54px;
+  border:1px solid #efc778;
+  border-radius:50%;
+  background:url(./north-star.svg) center 3px/10px no-repeat,
+    radial-gradient(circle at 45% 15%,#204f86,#061939 75%);
+  box-shadow:inset 0 0 0 2px #071c3a,inset 0 0 0 3px #dfbe7866,0 3px 10px #06193938;
+  color:#fff0cc;
+  font:600 7px/1.4 Geist,sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  text-align:center;
+  cursor:pointer;
+}
+.greeting-sign span {
+  margin-top:5px;
+  font:normal 18px/1 Georgia,serif;
+  letter-spacing:-.04em;
+  background:var(--champagne);
+  background-clip:text;
+  color:transparent;
+}
+.greeting-sign:hover {filter:brightness(1.2)}
+@media(prefers-reduced-motion:no-preference) {
+  .theme-track span {transition:transform .28s ease}
+  .theme-track {transition:background-color .28s ease}
+  .greeting-sign::after {
+    content:"";
+    position:absolute;
+    inset:-1px;
+    border:1px solid #e2ae50;
+    border-radius:inherit;
+    pointer-events:none;
+    animation:new-year-halo 4s ease-out infinite;
+  }
+  .greeting-sign span {animation:new-year-lift 4s ease-in-out infinite}
+  @keyframes new-year-halo {
+    0%,40% {opacity:0;transform:scale(1)}
+    50% {opacity:.8}
+    90%,100% {opacity:0;transform:scale(1.31)}
+  }
+  @keyframes new-year-lift {
+    0%,20%,85%,100% {transform:none}
+    50% {transform:translateY(-1px) scale(1.08)}
+  }
+}
+.greeting-sign:focus-visible {outline:3px solid #bf842e;outline-offset:2px}
+.season {
+  --holiday-velvet:radial-gradient(ellipse at 30% 42%,#731622,transparent 58%),
+    linear-gradient(130deg,#300810,#480911 45%,#170608);
+}
+dialog.greeting {
+  position:fixed;
+  inset:0;
+  margin:auto;
+  width:min(920px,94vw,163dvh);
+  max-width:none;
+  max-height:96dvh;
+  overflow:hidden;
+  padding:0;
+  border:1px solid #c79b61;
+  border-radius:20px;
+  background:radial-gradient(ellipse at 25% 46%,#811824 0%,transparent 55%),linear-gradient(130deg,#29050c,#510511 46%,#180408);
+  color:#fff7e6;
+  box-shadow:0 28px 100px #0009;
+  container-type:inline-size;
+}
+.greeting::backdrop {background:#120812af;backdrop-filter:blur(7px)}
+.greeting-scene {position:relative;height:56cqw}
+.gift-scene {
+  position:absolute;
+  top:0;
+  right:0;
+  width:56cqw;
+  aspect-ratio:1;
+  overflow:hidden;
+  pointer-events:none;
+  mask-image:linear-gradient(90deg,transparent,#000 20%);
+}
+.gift-santa {position:absolute;inset:-3%;transform-origin:60% 70%}
+.gift-scene img {display:block;width:100%;height:auto}
+.gift-scene .gift-wink {
+  position:absolute;
+  top:30%;
+  left:47%;
+  width:18%;
+  mask-image:radial-gradient(ellipse,#000 46%,transparent 72%);
+  opacity:0;
+}
+.gift-hand {
+  position:absolute;
+  width:49%;
+  left:3%;
+  top:30%;
+  transform-origin:50% 85%;
+  transform:perspective(850px);
+  filter:drop-shadow(9px 9px 9px #2504086b);
+}
+.gift-glint {
+  position:absolute;
+  left:64%;
+  top:6%;
+  width:14%;
+  aspect-ratio:1;
+  margin:-7% 0 0 -7%;
+  background:url(./north-star.svg) center/contain no-repeat;
+  filter:brightness(2) drop-shadow(0 0 7px #fff);
+  opacity:0;
+}
+.gift-light {
+  position:absolute;
+  inset:0;
+  width:100%;
+  fill:#ffe5a9;
+  filter:drop-shadow(0 0 3px #ffad49);
+}
+.gift-dust,.gift-trace {opacity:0}
+.gift-trace {fill:none;stroke:#ffdfa2;stroke-width:.85;stroke-linecap:round}
+.greeting-fireworks {
+  --burst-ray:#ffcd84;
+  --burst-tip:#fff5d9;
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  mix-blend-mode:screen;
+}
+.greeting-fireworks .deal-fireworks {
+  width:21cqw;
+  left:44%;
+  top:1.6cqw;
+  opacity:.88;
+  filter:drop-shadow(0 0 2px #ffa24f88);
+}
+.greeting-fireworks .deal-fireworks:last-child {
+  width:14cqw;
+  left:10.5%;
+  top:33cqw;
+  opacity:.7;
+}
+.greeting-fireworks .deal-fireworks :is(.deal-launch,.deal-rays,.deal-tips) {
+  animation-iteration-count:1;
+}
+@media(max-aspect-ratio:1/1) {
+  .greeting-fireworks .deal-fireworks {width:33cqw;left:21%;top:13cqw}
+  .greeting-fireworks .deal-fireworks:last-child {width:21cqw;left:17%;top:118cqw}
+}
+@media(prefers-reduced-motion:reduce) {
+  .greeting-fireworks {display:none}
+}
+.greeting-snow {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:url(./snowfall.svg) repeat;
+  background-size:75% auto;
+  opacity:.36;
+  mask-image:linear-gradient(110deg,#000,transparent 30% 70%,#000);
+}
+@font-face {
+  font-family:"Great Vibes";
+  src:url("@fontsource/great-vibes/files/great-vibes-latin-400-normal.woff2") format("woff2");
+  font-display:swap;
+}
+@font-face {
+  font-family:"Cormorant Garamond";
+  src:url("@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2") format("woff2");
+  font-style:italic;
+  font-weight:500;
+  font-display:swap;
+}
+.gift-guide header::before,.greeting-frame {
+  position:absolute;
+  content:"";
+  inset:9px;
+  border:1px solid #f7d69966;
+  pointer-events:none;
+  z-index:1;
+}
+.greeting-frame {border-radius:13px;box-shadow:0 0 0 3px #36020a26}
+.greeting-frame::before,.greeting-frame::after {
+  content:"";
+  position:absolute;
+  width:16cqw;
+  aspect-ratio:19/17;
+  left:-8px;
+  background:url(./greeting-fir.svg) center/contain no-repeat;
+}
+.greeting-frame::before {top:-8px}
+.greeting-frame::after {bottom:-8px;transform:scaleY(-1)}
+.greeting-copy {
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  width:51%;
+  height:100%;
+  gap:3.4cqw;
+}
+.greeting-logo {width:10cqw;filter:brightness(0) invert(1)}
+.greeting-copy h2 {margin:0;width:100%;color:#fff4dd}
+.greeting-merry,.greeting-year {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.greeting-merry {
+  font:500 2cqw/1.3 Georgia,serif;
+  letter-spacing:.36em;
+  text-indent:.36em;
+  text-transform:uppercase;
+}
+.greeting-merry::before,.greeting-merry::after {
+  content:"";
+  width:5cqw;
+  height:1px;
+  margin:0 1cqw;
+  background:linear-gradient(90deg,transparent,#f6cd89);
+}
+.greeting-merry::after {transform:rotate(180deg)}
+.greeting-script {
+  display:block;
+  font:400 10.6cqw/1.33 "Great Vibes",Georgia,serif;
+  padding:.07em .12em .08em 0;
+  margin:-.09em 0 -.18em;
+  letter-spacing:-.012em;
+  color:#f6d395;
+  background:linear-gradient(170deg,#ac6d34 12%,#ffdd9b 30%,#fff4d6 46%,#e6ae68 65%,#fff0c6 80%);
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 6px #30030780);
+}
+.greeting-wish {display:block;font:italic 500 3.45cqw/1.12 "Cormorant Garamond",Georgia,serif}
+.greeting-year {
+  font:400 6.7cqw/1.12 Georgia,serif;
+  letter-spacing:.025em;
+  margin-top:.65cqw;
+  color:#ffdc9b;
+}
+.greeting-year::before,.greeting-year::after {
+  content:"";
+  width:.33em;
+  height:.4em;
+  margin:0 .22em;
+  background:url(./north-star.svg) center/contain no-repeat;
+}
+.greeting-year::after {transform:scaleX(-1)}
+.greeting-scene button {display:flex;align-items:center;justify-content:center;cursor:pointer}
+.greeting-close,.greeting-clock {
+  position:absolute;
+  z-index:2;
+  top:18px;
+  height:40px;
+  border:1px solid #ffe9b95c;
+  background:#21060aac;
+  backdrop-filter:blur(9px);
+  color:#fff3dc;
+  border-radius:24px;
+}
+.greeting-close {right:18px;width:40px}
+.greeting-clock {
+  right:66px;
+  width:89px;
+  gap:3px;
+  font:500 12px/1 Geist,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.greeting-clock svg {color:#ffe0a6}
+.greeting-clock span {width:43px}
+.greeting-close:hover,.greeting-clock:hover {background:#330811}
+.greeting-shop {
+  background:linear-gradient(115deg,#efc997,#ffefcc 48%,#eec48d);
+  border:1px solid #ffe4b3;
+  border-radius:50px;
+  color:#3b070b;
+  font:600 clamp(13px,1.6cqw,16px)/1 Geist,sans-serif;
+  gap:14px;
+  padding:0 26px;
+  min-height:clamp(42px,5.3cqw,50px);
+  box-shadow:0 7px 22px #28000866,inset 0 1px #fff9;
+}
+.greeting-shop:hover {filter:brightness(1.06)}
+.greeting-scene button:focus-visible {outline:2px solid white;outline-offset:3px}
+@media (prefers-reduced-motion:no-preference) {
+  .greeting-snow {animation:greeting-snow 8s linear infinite}
+  .greeting-shop svg {transition:transform .25s}
+  .greeting-shop:hover svg {transform:translateX(4px)}
+  @keyframes greeting-snow {to {background-position:-45px 330px}}
+}
+@media(max-aspect-ratio:1/1) {
+  dialog.greeting {width:min(460px,92vw,60dvh)}
+  .greeting-scene {height:155cqw}
+  .greeting .gift-scene {width:100%;mask-image:linear-gradient(#000 59%,transparent 88%)}
+  .greeting-copy {width:100%;padding-top:72cqw;gap:4.5cqw}
+  .greeting-logo {position:absolute;left:6cqw;top:7cqw;width:20cqw}
+  .greeting-merry {font-size:4.1cqw}
+  .greeting-script {font-size:20cqw}
+  .greeting-wish {font-size:7.3cqw}
+  .greeting-year {font-size:12cqw}
+  .greeting-frame::before {top:auto;left:auto;right:-8px;bottom:-8px;transform:rotate(180deg)}
+  .greeting-frame::before,.greeting-frame::after {width:23cqw}
+}
+@media(max-height:420px) and (orientation:landscape) {
+  .greeting-copy {gap:2cqw}
+  .greeting-shop {padding:0 14px;min-height:34px}
+}
+@media(forced-colors:active) {
+  .greeting-script {-webkit-text-fill-color:currentColor}
+}

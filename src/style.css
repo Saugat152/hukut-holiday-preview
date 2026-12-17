@@ -1,0 +1,51 @@
+﻿@tailwind utilities;
+body {margin:0}
+[data-rail]{scrollbar-width:none;overflow-x:auto;scroll-snap-type:x proximity;touch-action:auto}
+[data-rail]>*{scroll-snap-align:start}
+button:not(:disabled){cursor:pointer}
+/* Keep positioned controls anchored when adding the shine overlay. */
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  :where(.festive) :where(button,[role="button"],nav.sticky a:is([href="/pc-builder"],[href="/stock-clearance"],[href="/sales"])):where(:not(.absolute,.fixed,.sticky,.ui-absolute,.ui-fixed,.ui-sticky)) {
+    position:relative;
+  }
+  :where(.festive) :where(button,[role="button"]):not(:disabled,[aria-disabled="true"]):is(:hover,:focus-visible)::before,
+  :where(.festive) nav.sticky a:is([href="/pc-builder"],[href="/stock-clearance"],[href="/sales"]):is(:hover,:focus-visible)::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    pointer-events:none;
+    background:linear-gradient(112deg,transparent 39%,#f3c36b33 46%,#fffdeab3 50%,#ffdf973d 54%,transparent 61%) 100% 50% / 300% 100% no-repeat;
+    animation:button-shine .8s ease-in-out both;
+  }
+}
+@keyframes button-shine {
+  0% {background-position:100% 50%;opacity:0}
+  25%,75% {opacity:.8}
+  100% {background-position:0 50%;opacity:0}
+}
+.search-panel{position:fixed;z-index:2000;max-height:70dvh;overflow:auto;background:white;border-radius:12px;box-shadow:0 10px 40px #0003;padding:12px}
+.action{@apply ui-rounded-xl ui-bg-blue-700 ui-px-5 ui-py-3 ui-text-white ui-font-semibold hover:ui-bg-blue-800}
+.dialog{@apply ui-fixed ui-inset-0 ui-grid ui-place-items-center ui-bg-black/40 ui-p-4;z-index:3000}
+.selected-choice{outline:2px solid #004bbb}
+@media(max-width:767px){body{padding-bottom:58px}}
+
+html {scroll-padding-block:128px 84px}
+.store-title,.skip-store:not(:focus) {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.skip-store:focus {position:fixed;top:8px;left:8px;background:white;padding:12px 20px;z-index:4000}
+:where(a,button,select):focus-visible {outline:3px solid #1762d4;outline-offset:2px;box-shadow:0 0 0 2px white}
+.search-panel {overscroll-behavior:contain;overflow-wrap:anywhere}
+nav.sticky input::placeholder {color:#606e82}
+.banner-track a:focus-visible {outline:2px solid #ffe6ad;outline-offset:-3px}
+@media(prefers-reduced-motion:no-preference) {
+  .banner-track {transition:transform .55s ease}
+}
+.cart-item {display:grid;grid-template-columns:80px 1fr auto auto;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid #dce3ef}
+.cart-item strong {justify-self:end;font-variant-numeric:tabular-nums}
+.cart-quantity {display:flex;align-items:center;gap:8px;border:1px solid #ced9e6;border-radius:24px}
+.cart-quantity button {width:40px;height:40px;font-size:20px;color:#003998}
+@media(max-width:640px) {
+  .cart-item {grid-template-columns:auto 1fr;gap:12px}
+  .cart-item img {justify-self:center}
+  .cart-item a {overflow-wrap:anywhere}
+}

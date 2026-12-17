@@ -1,0 +1,160 @@
+.holiday-strip,.gift-guide header {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:var(--holiday-velvet);
+  color:#fff5d8;
+  border-bottom:1px solid #dfbe81;
+}
+.holiday-strip {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background:linear-gradient(105deg,#37050d,#801520 45%,#39040c);
+  gap:clamp(12px,2vw,36px);
+  font:500 13px/1.3 Geist,sans-serif;
+}
+.holiday-strip .deal-sky {height:100%;opacity:.55}
+.holiday-strip .deal-sky svg {left:92%}
+.holiday-strip a {padding:12px 0}
+.holiday-strip a:first-of-type {
+  padding-left:34px;
+  background:url(./holly.svg) left center/26px auto no-repeat;
+  color:#ffe0a1;
+  font-weight:650;
+  font-size:15px;
+}
+.holiday-strip a:hover {text-decoration:underline;text-underline-offset:4px}
+.gift-guide {background:#f7f9fc;padding-bottom:56px}
+.gift-guide header {text-align:center}
+.gift-guide header::before {border-radius:3px}
+.gift-guide .gift-scene {height:100%;width:auto;right:5%;mask-image:linear-gradient(90deg,transparent,#000 18% 80%,transparent)}
+.gift-intro {position:relative;width:62%;padding:36px 16px 26px}
+.gift-intro p {
+  font:600 12px/1.4 Geist,sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.22em;
+  color:#ffdfa9;
+  margin-bottom:10px;
+}
+.gift-intro em {background:var(--champagne);background-clip:text;color:transparent}
+.gift-guide header .gift-intro h1 {font-size:clamp(38px,4.8vw,76px);color:#fff6dc}
+
+.gift-guide header h1 {
+  font:normal clamp(32px,4vw,54px)/1.15 Georgia,serif;
+  letter-spacing:-.035em;
+  margin:0 0 22px;
+  color:#ffe7b7;
+}
+.gift-guide nav {display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.gift-guide nav a {
+  font:550 14px/1.2 Geist,sans-serif;
+  padding:12px 18px;
+  color:white;
+  border:1px solid #eac37588;
+  border-radius:30px;
+  background:#3a050baf;
+}
+.gift-guide nav a:is(:hover,[aria-current]) {background:var(--champagne);color:#102649}
+.gift-grid,.gift-guide h2 {width:min(90%,1440px);margin:auto}
+.gift-guide h2 {padding:26px 0 18px;color:#102749;font:600 21px/1.25 Geist,sans-serif}
+.gift-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(202px,1fr));gap:18px}
+.gift-grid a {
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  border:1px solid;
+  border-radius:16px;
+  content-visibility:auto;
+  contain-intrinsic-height:auto 316px;
+}
+.gift-grid img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12%;mix-blend-mode:multiply}
+.gift-grid h3 {margin:16px 14px 8px;font:500 15px/1.4 Geist,sans-serif}
+.gift-grid strong {margin:auto 14px 16px;color:#075943}
+.season-inner .action,.season-inner button.tracking-wider.text-white,
+.season-inner button.tracking-wide.text-white {background-image:var(--fir);box-shadow:inset 0 0 0 1px #ceae67}
+.season-inner :is(.ui-min-h-screen, .search-panel) a:has(>img) {
+  border-radius:14px;
+  color:#112f55;
+  background:linear-gradient(120deg,#fff,#f4f8ff);
+  border:1px solid #e0e6ef;
+}
+.season-inner :is(.ui-min-h-screen, .search-panel) a:has(>img):hover {border-color:#cfac68}
+.season-inner .ui-min-h-screen .ui-grid {gap:16px}
+.season-inner .ui-min-h-screen h1,.season-inner h1.text-gray-900 {color:#10294d}
+.season-inner .ui-min-h-screen .ui-border-b {border-color:#e2cfab}
+.season-inner .ui-min-h-screen img.ui-h-96,
+.season-inner .relative:has(>img.object-contain.p-8) {
+  background:url(./star-trim.svg) right top/86px auto no-repeat,radial-gradient(#fff 40%,#eaf2ff);
+  border-radius:18px;
+  box-shadow:inset 0 0 0 1px #e9d6b0;
+}
+@media(max-width:767px){
+  .holiday-strip a:not(:first-of-type){display:none}
+  
+  .gift-guide nav a {font-size:12px;padding:10px}
+  .gift-grid,.gift-guide h2 {width:94%}
+  .gift-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .gift-grid h3 {font-size:14px;margin:12px 10px 6px}
+  .gift-grid strong {margin:auto 10px 12px}
+}
+.season-inner :is(.holiday-strip,.gift-intro) > .fixed {
+  position:static;
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:10px;
+  padding:5px 0;
+  justify-content:center;
+}
+.gift-intro > .fixed {margin-top:14px}
+.season-inner :is(.holiday-strip,.gift-intro) > .fixed > button {
+  height:36px;
+  width:36px;
+  border-radius:50%;
+  box-shadow:none;
+}
+.season-inner .greeting-sign {font-size:0;background-position:center 5px,center;background-size:8px,cover}
+.season-inner .greeting-sign span {font-size:13px}
+.season-inner .theme-switch {background:none;border:none;color:#fff2cd;gap:2px;font-size:10px;padding:0}
+.season-inner .theme-track {width:32px;padding:2px}
+.season-inner .theme-track span {width:12px;height:12px}
+.season-inner .theme-switch[aria-checked=true] .theme-track span {transform:translateX(16px)}
+.season-inner button[aria-label*="WhatsApp"] svg {width:22px;height:22px}
+@media(max-width:900px) {
+  .holiday-strip a:not(:first-of-type){display:none}
+  .holiday-strip .deal-sky svg {display:none}
+  .holiday-strip {justify-content:space-around}
+}
+@media(max-width:370px) {
+  .holiday-strip a:first-of-type {font-size:13px;background:none;padding-left:0}
+}
+
+
+@media(min-width:1450px) {
+  .gift-guide .gift-scene {right:10%;height:116%;top:-6%}
+}
+@media(max-width:1050px) {
+  .gift-guide .gift-scene {right:0}
+  .gift-intro {width:60%}
+  .gift-guide nav a {padding:10px 12px}
+}
+@media(max-width:760px) {
+  .gift-guide .gift-scene {
+    width:min(92vw,340px);
+    height:auto;
+    left:50%;
+    translate:-50% 0;
+    mask-image:linear-gradient(#000 53%,transparent 96%),linear-gradient(90deg,transparent,#000 12% 88%,transparent);
+    mask-composite:intersect;
+  }
+  .gift-intro {width:100%;padding:min(67vw,248px) 16px 14px}
+  .gift-intro p {font-size:10px;margin-bottom:4px}
+  .gift-guide header .gift-intro h1 {font-size:clamp(30px,9vw,44px);margin-bottom:14px}
+  .gift-guide nav a {padding:10px 8px}
+}
+@media(min-width:1051px) and (max-width:1350px) {
+  .gift-guide nav a {padding:12px 11px;font-size:13px}
+}
+.gift-intro > p {text-shadow:0 1px 6px #330008}

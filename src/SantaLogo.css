@@ -1,0 +1,87 @@
+﻿.santa-logo {position:relative;display:block}
+footer .santa-logo {height:100%;aspect-ratio:3}
+.santa-logo img,.santa-logo::before {clip-path:inset(0 0 0 38%)}
+@supports (mask-image:url("")) {
+  .santa-logo img {opacity:0}
+  .santa-logo::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    --gold:linear-gradient(115deg,#fff 44%,#fff2c8 63%,#ffcd73 81%,#fff0bc 96%);
+    background:var(--gold);
+    mask:var(--wordmark) center/contain no-repeat;
+  }
+}
+.santa-logo svg {
+  position:absolute;
+  width:28%;
+  left:8%;
+  top:50%;
+  transform:translateY(-50%);
+  overflow:visible;
+  filter:drop-shadow(0 2px 2px #00134466);
+}
+.santa-eyes {transform-origin:69px 49px}
+.santa-lids {opacity:0}
+.santa-glint {transform-origin:93px 54px;opacity:.45}
+.santa-hat {transform-origin:70px 23px}
+.santa-head {transform-origin:68px 83px}
+.santa-mouth {transform-origin:69px 71px;transform:scaleY(0)}
+@media(prefers-reduced-motion:no-preference) {
+  .santa-logo::before {
+    background-image:
+      linear-gradient(110deg,transparent 43%,#ffd36caa 46%,white 50%,#fff9 53%,transparent 57%),
+      var(--gold);
+    background-size:200% 100%,100% 100%;
+    animation:wordmark-shine 4.8s ease-in-out infinite;
+  }
+  .santa-hat {animation:hat-sway 3.6s ease-in-out infinite}
+  .santa-glint {animation:gold-glint 5s ease-in-out infinite}
+  .santa-eyes {animation:santa-blink 5s ease-in-out infinite}
+  .santa-lids {animation:santa-squint 5s ease-in-out infinite}
+}
+@keyframes wordmark-shine {
+  0%,60% {background-position:90% 0,0 0}
+  94%,100% {background-position:-20% 0,0 0}
+}
+@keyframes hat-sway {
+  0%,100% {transform:rotate(-2deg)}
+  50% {transform:rotate(3deg)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .santa-logo:hover {--laugh:1.5s ease-in-out}
+  .santa-logo:hover .santa-head {animation:santa-laugh var(--laugh)}
+  .santa-logo:hover .santa-mouth {animation:santa-smile var(--laugh)}
+  .santa-logo:hover .santa-eyes {animation:laugh-eyes var(--laugh)}
+  .santa-logo:hover .santa-lids {animation:laugh-lids var(--laugh)}
+  .santa-logo:hover .santa-stache,
+  .santa-logo:hover .santa-cheeks {animation:santa-lift var(--laugh)}
+}
+@keyframes santa-laugh {
+  0%,100% {transform:none}
+  20%,50%,80% {transform:translateY(-6px) rotate(5deg)}
+  35%,65% {transform:translateY(2px) rotate(-2deg)}
+}
+@keyframes santa-smile {
+  0%,100% {transform:scaleY(0)}
+  20%,50%,80% {transform:scaleY(1.12)}
+  35%,65% {transform:scaleY(.55)}
+}
+@keyframes santa-lift {
+  20%,50%,80% {transform:translateY(-4px)}
+  35%,65% {transform:translateY(-1px)}
+}
+@keyframes laugh-eyes {12%,88% {opacity:0;transform:scaleY(.1)}}
+@keyframes laugh-lids {12%,88% {opacity:1}}
+@keyframes gold-glint {
+  0%,77%,93%,100% {transform:scale(.2) rotate(-45deg);opacity:0}
+  85% {transform:scale(1.3);opacity:1}
+}
+@keyframes santa-blink {
+  0%,36%,41%,100% {transform:scaleY(1);opacity:1}
+  38% {transform:scaleY(.06);opacity:0}
+}
+@keyframes santa-squint {
+  0%,36%,41%,100% {opacity:0}
+  38% {opacity:1}
+}

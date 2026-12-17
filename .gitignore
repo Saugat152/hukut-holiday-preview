@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.work/
+*.log
+/desk.png
+/phone.png
+/product.png
+/category.png
+
+/Hukut-client-preview.zip
+/Hukut-design-audit.html
+.vercel/
+.env*
+!.env.example

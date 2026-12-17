@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 814 252" fill="#fff">
+ <defs>
+  <radialGradient id="soft">
+   <stop stop-color="#fff"/><stop offset=".36" stop-color="#f9fcff" stop-opacity=".78"/>
+   <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <g id="crystal" stroke="white" stroke-width=".95" stroke-linecap="round" fill="none">
+   <path id="arm" d="M0-5V5M-1.5-3.9 0-2.5 1.5-3.9M-1.5 3.9 0 2.5 1.5 3.9"/>
+   <use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/>
+  </g>
+ </defs>
+ <g id="dust">
+ <g fill="url(#soft)">
+  <circle cx="13" cy="161" r="3.2"/><circle cx="97" cy="50" r="2.6"/>
+  <circle cx="163" cy="203" r="2.9"/><circle cx="313" cy="20" r="3.4"/>
+  <circle cx="339" cy="117" r="2.7"/><circle cx="207" cy="92" r="3.4"/>
+ </g>
+ <circle cx="21" cy="27" r="1.5"/><circle cx="76" cy="127" r="1.2"/>
+ <circle cx="132" cy="13" r="1"/><circle cx="155" cy="92" r="1.1"/>
+ <circle cx="276" cy="154" r="1.4"/><circle cx="356" cy="219" r="1.2"/>
+ <circle cx="219" cy="243" r="1.4"/><circle cx="386" cy="66" r="1.1"/>
+ <circle cx="259" cy="31" r=".9"/><circle cx="41" cy="229" r="1"/>
+ <g fill="#ffe5b1"><circle cx="306" cy="71" r="1.4"/><circle cx="246" cy="184" r="1"/><circle cx="42" cy="77" r="1.3"/></g>
+ <use href="#crystal" transform="translate(100 195) rotate(18) scale(.89)" opacity=".85"/>
+ <use href="#crystal" transform="translate(367 169) rotate(4) scale(.74)" opacity=".8"/>
+ </g>
+ <use href="#dust" transform="translate(814 252) scale(-1 -1)" opacity=".84"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 58" fill="none">
+  <defs>
+    <linearGradient id="gold" x2=".7" y2=".8">
+      <stop stop-color="#986121"/><stop offset=".27" stop-color="#e6b457"/>
+      <stop offset=".46" stop-color="#ffedbb"/><stop offset=".73" stop-color="#ae7428"/>
+      <stop offset="1" stop-color="#f1d595"/>
+    </linearGradient>
+    <path id="star" fill="url(#gold)" d="M0-9Q1-1 7 0 1 1 0 9-1 1-7 0-1-1 0-9"/>
+  </defs>
+  <path d="M7-4C21 20 57-2 77 34" stroke="url(#gold)"/>
+  <path d="M14-4C30 13 53-4 76 28" stroke="#b3833a" stroke-width="1.15" stroke-linecap="round" stroke-dasharray=".15 3.4"/>
+  <use href="#star" x="22" y="16"/>
+  <use href="#star" transform="translate(12 24) scale(.5)"/>
+  <use href="#star" transform="translate(32 42) scale(.4)"/>
+</svg>

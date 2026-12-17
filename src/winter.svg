@@ -1,0 +1,31 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 720 490">
+ <defs>
+  <path id="star" d="M0-12Q1-1 8 0Q1 1 0 12Q-1 1-8 0Q-1-1 0-12" fill="#fff2bc"/>
+  <g id="fir">
+   <path d="M0-116L-9-88l5-2-13 21 9-3-16 24 12-4-19 25 13-4-22 28Q0 6 40-3L18-31l13 4-19-25 12 4L8-72l9 3L4-90l5 2Z"/>
+   <path d="M0-116L-9-88l5-2-13 21 9-3-16 24 12-4-19 25 13-4-22 28" fill="none" stroke="#c3deff" stroke-opacity=".6"/>
+  </g>
+  <g id="lights" fill="#ffdf94">
+   <path d="M-10-83Q2-75 14-71M21-52Q0-47-25-39M-27-26Q0-16 37-9" stroke="#efbf70" stroke-dasharray=".1 6" stroke-linecap="round" stroke-width="2.6" fill="none"/>
+   <use href="#star" y="-116"/>
+   <circle cx="-6" cy="-60" r="2"/><circle cx="13" cy="-30" r="2"/><circle cx="-17" cy="-10" r="2"/>
+  </g>
+ </defs>
+ <g fill="#29548b">
+  <use href="#fir" transform="translate(117 453) scale(.83)"/>
+  <use href="#fir" transform="translate(170 466) scale(.53)"/>
+  <use href="#fir" transform="translate(589 450) scale(.73)"/>
+  <use href="#fir" transform="translate(553 470) scale(.55)"/>
+ </g>
+ <path d="M0 393Q134 428 258 478Q573 471 720 386V490H0" fill="#214880" stroke="#a9c9e6"/>
+ <g fill="#061b42">
+  <use href="#fir" transform="translate(62 447) scale(1.65)"/>
+  <use href="#lights" transform="translate(62 447) scale(1.65)"/>
+  <use href="#fir" transform="translate(654 449) scale(1.58)"/>
+  <use href="#lights" transform="translate(654 449) scale(1.58)"/>
+  <use href="#fir" transform="translate(135 470) scale(.72)"/>
+  <use href="#fir" transform="translate(593 463) scale(.83)"/>
+  <path d="M0 422Q95 438 164 465T437 483Q627 440 720 414V490H0" stroke="#f4ca81"/>
+ </g>
+</svg>
+

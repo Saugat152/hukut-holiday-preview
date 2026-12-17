@@ -1,0 +1,645 @@
+﻿/* Seasonal finishes shared across the storefront. */
+.season {
+  --champagne: linear-gradient(112deg,#deba7e 5%,#f8dfab 32%,#fff0cc 46%,#f4d69f 60%,#dcb378 95%);
+  --fir: linear-gradient(115deg,#064939,#0b735d 58%,#085445);
+  --stardust: radial-gradient(circle at 9% 30%,#fff9 1px,transparent 1.7px),
+    radial-gradient(circle at 81% 61%,#ffdc91 1px,transparent 1.9px),
+    radial-gradient(circle at 45% 80%,#fff7 1.2px,transparent 2px),
+    radial-gradient(circle at 28% 15%,#ffdf9a66 .8px,transparent 1.6px);
+}
+nav.sticky {
+  --primary-blue: #003197;
+  --primary-blue-dark: #003197;
+}
+.season > nav.sticky {
+  box-shadow:0 3px 14px #001b461f;
+}
+.season > nav.sticky > div:first-child {
+  position:relative;
+  isolation:isolate;
+}
+.nav-snow,.nav-fireworks {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:-1;
+}
+.nav-snow {opacity:.5}
+.nav-flight {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+  pointer-events:none;
+}
+.nav-present {
+  position:absolute;
+  overflow:visible;
+  top:0;
+  left:0;
+  width:11px;
+  height:11px;
+  opacity:0;
+}
+.nav-flight img {
+  width:78px;
+  opacity:0;
+}
+.nav-flight img,.nav-present {will-change:transform,opacity}
+@media(max-width:767px) {
+  .nav-flight img {width:62px}
+}
+.nav-snowman {
+  position:absolute;
+  bottom:1px;
+  width:auto;
+  opacity:0;
+  pointer-events:none;
+  z-index:-1;
+}
+.nav-snowman[hidden] {display:none}
+@media(prefers-reduced-motion:reduce) {
+  .nav-snow,.nav-snowman,.nav-flight {display:none}
+}
+.nav-fireworks .deal-fireworks {
+  width:66px;
+  opacity:.25;
+  top:50%;
+  left:-5px;
+  transform:translateY(-50%);
+}
+.nav-fireworks .deal-fireworks:last-child {
+  left:auto;
+  right:-5px;
+  transform:translateY(-50%) scaleX(-1);
+}
+.season > nav.sticky > div:last-child {
+  box-shadow:inset 0 -1px #eec878a3;
+}
+.nav-lights {
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  inset:0 0 auto;
+  width:100%;
+  height:36px;
+  opacity:.75;
+  background:
+    radial-gradient(circle at 20px 3px,#fffef1 1.4px,#ffcf71 2px,#ffbe5144 3px,transparent 8px) 0 0/108px 14px repeat-x,
+    radial-gradient(circle at 74px 7px,#fffef1 1.5px,#ffdb89 2.2px,#ffbf4a55 3px,transparent 9px) 0 0/108px 16px repeat-x,
+    radial-gradient(ellipse 58px 7px at 50% 0,transparent 83%,#fadc8766 91%,transparent 100%) 20px 0/108px 14px repeat-x;
+}
+.season > nav.sticky a[href="/pc-builder"] {
+  color:#14284b!important;
+  background-image:var(--champagne);
+  background-size:170% 100%;
+}
+.season > nav.sticky a[href="/pc-builder"] span:last-child {color:#182646}
+:where(.festive) nav.sticky a[href="/stock-clearance"] {
+  box-sizing:content-box;
+  min-width:6.85em;
+  text-align:center;
+  background-image:linear-gradient(110deg,#74172b,#9c233d 55%,#7c142f);
+  box-shadow:inset 0 1px #ffe4a87a,inset 0 -1px #ffe4a87a;
+}
+:where(.festive) nav.sticky a[href="/stock-clearance"]::before {
+  content:"";
+  display:inline-block;
+  width:.76em;
+  height:.9em;
+  margin-right:.42em;
+  vertical-align:-.08em;
+  background:var(--champagne,linear-gradient(#fff5d6,#e7bb6e));
+  clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);
+}
+nav.sticky a[href="/sales"] {
+  background-image:linear-gradient(115deg,#064939,#0b735d 58%,#085445);
+  color:white!important;
+}
+.season > nav.sticky input {box-shadow:0 0 0 1px #ffe3a559,0 3px 14px #04276426}
+.season > nav.sticky input:focus-visible {outline:2px solid #ffdf9e}
+.season > nav.sticky :is(a,button):hover {text-shadow:0 0 14px #f9d89580}
+
+.season nav.sticky input[placeholder^="Search"]:placeholder-shown:not(:focus) {
+  background-image:url("./midnight.svg");
+  background-size:98px auto;
+  background-position:right 43px center;
+  background-repeat:no-repeat;
+}
+.season footer {
+  background:linear-gradient(122deg,#07152b,#0a213c 72%,#082e38);
+  box-shadow:inset 0 1px #c7aa74;
+}
+.season button[aria-label*="WhatsApp"] {
+  background:radial-gradient(circle at 33% 22%,#1aca78,#079952 68%,#007847);
+  box-shadow:0 4px 12px #07392030,inset 0 0 0 1px #f0ce86;
+  transition:filter .28s,transform .28s;
+}
+.season button[aria-label*="WhatsApp"] .animate-ping {
+  position:absolute;
+  inset:1px;
+  z-index:0;
+  opacity:1;
+  animation:none;
+  background:none;
+  overflow:hidden;
+  border-radius:inherit;
+  pointer-events:none;
+  mask-image:radial-gradient(circle,transparent 40%,black 51%),linear-gradient(#000,transparent 72%);
+  mask-composite:intersect;
+}
+.season button[aria-label*="WhatsApp"] .animate-ping::before {
+  content:"";
+  position:absolute;
+  inset:-22px -3px 0;
+  --fall:22px;
+  --sway:2px;
+  background:
+    radial-gradient(circle at 12% 60%,#fff 1px,transparent 1.6px),
+    radial-gradient(circle at 30% 30%,#fffd .8px,transparent 1.4px),
+    radial-gradient(circle at 46% 82%,#fff 1.2px,transparent 1.8px),
+    radial-gradient(circle at 67% 43%,#fffe .9px,transparent 1.5px),
+    radial-gradient(circle at 87% 12%,#fff 1px,transparent 1.6px);
+  background-size:100% 22px;
+}
+.season button[aria-label*="WhatsApp"]::after {
+  position:absolute;
+  content:"";
+  top:5%;
+  right:6%;
+  width:19%;
+  aspect-ratio:1;
+  background:linear-gradient(135deg,#fff6c8,#e6ac43);
+  clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%);
+  pointer-events:none;
+}
+.season button[aria-label*="WhatsApp"]:hover {filter:brightness(1.09)}
+@media(max-width:767px) {
+  .nav-fireworks .deal-fireworks {width:46px;top:30%}
+  .season nav.sticky input[placeholder^="Search"]:placeholder-shown:not(:focus) {
+    background-size:70px auto;
+    background-position:right 35px center;
+  }
+}
+@media(max-width:356px),(min-width:768px) and (max-width:920px) {
+  .season nav.sticky input[placeholder^="Search"]:placeholder-shown:not(:focus) {background-image:none}
+}
+
+/* The banners and Deal Hub clip their own snow. Each animated layer travels
+   exactly one repeat, keeping the image stationary at the loop boundary. */
+.season-home > .min-h-screen > section:first-child > .grid {
+  position:relative;
+  isolation:isolate;
+  overflow:clip;
+  overflow-clip-margin:1px;
+}
+.season .embla__slide > .rounded-xl,
+.season .col-span-1.relative.cursor-pointer > div {
+  box-shadow:0 0 0 1px #cfab655e,0 4px 13px #182a5010;
+}
+.season-home > .min-h-screen > section:first-child > .grid::before,
+.season-home > .min-h-screen > section:first-child > .grid::after,
+.season-home section:has(select)::after {
+  --fall:252px;
+  --sway:13px;
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  inset:calc(-1 * var(--fall)) -18px 0;
+  z-index:1;
+  background:url("./snowfall.svg") 0 0 / auto var(--fall) repeat;
+  opacity:.62;
+}
+.season-home > .min-h-screen > section:first-child > .grid::before {
+  --fall:169px;
+  --sway:-9px;
+  background-position:91px 43px;
+  opacity:.36;
+}
+/* Inline accents inherit each title's font metrics, including on narrow rails. */
+.season-home > :where(.min-h-screen) h2 {color:#0c274f}
+.season .title-accent {
+  position:relative;
+  color:#875616;
+  --title-gold:linear-gradient(108deg,#714213 10%,#94601d 35%,#a16b21 48%,#784311 64%,#95611b 90%);
+  background-image:linear-gradient(110deg,transparent 39%,#ffdb8270 46%,#fffce3 50%,#ffdf8c80 54%,transparent 61%),var(--title-gold);
+  background-size:300% 100%,190% 100%;
+  background-position:100% 0,0 0;
+  background-repeat:no-repeat;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.season .title-accent::before,
+.season .title-accent::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+}
+.season .title-accent::before {
+  inset:auto -.28em -.32em -5%;
+  height:.36em;
+  background:url("./title-flourish.svg") center/100% 100% no-repeat;
+}
+.season .title-accent::after {
+  width:.58em;
+  height:.72em;
+  left:calc(100% + .11em);
+  bottom:-.27em;
+  background:linear-gradient(125deg,#ae721c,#f3ce7c 48%,#a96b1e);
+  clip-path:polygon(50% 0,62% 36%,100% 50%,62% 63%,50% 100%,38% 63%,0 50%,38% 36%);
+}
+.season > .min-h-screen a.underline {
+  text-decoration-color:#c28d3f;
+  text-decoration-thickness:1px;
+  text-underline-offset:.25em;
+  transition:color .25s,text-decoration-color .25s;
+}
+.season > .min-h-screen a.underline:hover {text-decoration-color:currentColor}
+@media(forced-colors:active) {
+  .season .title-accent {-webkit-text-fill-color:currentColor}
+}
+.season-home > .min-h-screen > section:nth-child(2) .group > .rounded-3xl {
+  background:linear-gradient(145deg,#fffbf1,#f8f9fc 48%,#eef3fb)!important;
+  box-shadow:inset 0 0 0 1px #e5dcc9;
+}
+.season-home > .min-h-screen > section:nth-child(2) a {color:#172d4c}
+.season-home > .min-h-screen > section:nth-child(2) :nth-child(even)>a .group>.rounded-3xl::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  width:19px;
+  height:20px;
+  right:7%;
+  top:5%;
+  background:url("./north-star.svg") center / contain no-repeat;
+}
+/* Share a single gift finish across the product rails and Deal Hub. */
+.season a.font-light:has(>.aspect-square) {
+  background:linear-gradient(160deg,#fff 70%,#fffbf2);
+  border-color:#e6cfaa;
+  transition:box-shadow .28s,border-color .28s;
+}
+.season a.font-light > .aspect-square {
+  background:
+    radial-gradient(ellipse at 90% 0%,#fff1c8a8,transparent 35%),
+    radial-gradient(ellipse at 50% 45%,#fff 12%,#f4f7fd 65%,#e3edf8);
+  border-color:#e6d4ac;
+}
+.season a.font-light:not(:has(>.right-2)) > .aspect-square::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  top:0;
+  right:0;
+  width:29%;
+  aspect-ratio:72/58;
+  background:url("./star-trim.svg") right top / contain no-repeat;
+}
+.season [data-rail] > .relative > .absolute.right-2 + a.font-light > .aspect-square::after {
+  display:none;
+}
+.season a.font-light > .absolute.right-2 {
+  background:var(--champagne);
+  color:#162f4f;
+}
+.season [data-rail] > .relative > .absolute.right-2:has(+ a.font-light) {
+  background:var(--champagne);
+  box-shadow:inset 0 0 0 1px #c79951,0 2px 6px #72471b22;
+}
+.season a.font-light:focus-visible {
+  outline:3px solid #b68738;
+  outline-offset:-3px;
+}
+.season a.font-light > .aspect-square img,
+.season-home section:has(select) a.block img {transition:transform .4s ease}
+
+/* The brand selector identifies Deal Hub in both homepage snapshots. */
+.season-home section:has(select) {
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 95% 0%,#07373f,transparent 45%),
+    radial-gradient(ellipse at 18% 0%,#102f60,transparent 53%),
+    linear-gradient(135deg,#102951,#061a37 65%,#0a3452) !important;
+  border-color:#ccab69;
+  box-shadow:inset 0 1px #ffeabc78,0 8px 25px #05265814;
+}
+.season-home section:has(select)::before {
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:clamp(112px,15vw,198px);
+  background:url("./deal-clouds.webp") center bottom / 100% 125% no-repeat;
+  mix-blend-mode:screen;
+  opacity:.12;
+  pointer-events:none;
+  z-index:-1;
+}
+.deal-sky {
+  position:absolute;
+  inset:0 0 auto;
+  height:clamp(45px,6vw,82px);
+  pointer-events:none;
+  z-index:-1;
+}
+.deal-sky svg {
+  position:absolute;
+  left:81%;
+  top:24%;
+  width:clamp(16px,2vw,27px);
+  filter:drop-shadow(0 0 4px #ffe6a66b) drop-shadow(0 0 12px #ffe6a652);
+}
+.deal-sky span {
+  position:absolute;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:#fff9e6;
+  box-shadow:0 0 3px 1px #cbeaff99,0 0 7px 2px #a7dbff40;
+  opacity:.7;
+}
+.season-home .deal-sky span:nth-child(5n+1) {
+  background:#fff7d9;
+  box-shadow:0 0 5px 1px #ffe3a8cc,0 0 13px 4px #ffcd774d;
+}
+.season-home .deal-sky span:nth-child(5n+1)::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:clamp(6px,.65vw,10px);
+  aspect-ratio:3/4;
+  background:#fff6d4;
+  clip-path:polygon(50% 0,60% 41%,100% 50%,60% 59%,50% 100%,40% 59%,0 50%,40% 41%);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .deal-sky span {animation:deal-twinkle ease-in-out infinite alternate}
+  .season-home .deal-sky span {animation-name:sky-glow}
+  .season-home section:has(select)::before,
+  .season-home .year-countdown::before {
+    inset-inline:-5%;
+    animation:cloud-drift 25s ease-in-out -6s infinite alternate;
+  }
+  .season-home .year-countdown::before {
+    animation-duration:21s;
+    animation-direction:alternate-reverse;
+  }
+}
+@keyframes cloud-drift {
+  from {transform:translateX(-3%)}
+  to {transform:translateX(3%)}
+}
+@keyframes sky-glow {
+  from {opacity:.25;transform:translate(-1px,2px) scale(.72)}
+  to {opacity:1;transform:translate(2px,-2px) scale(1.15)}
+}
+@keyframes deal-twinkle {
+  from {opacity:.22;transform:scale(.76)}
+  to {opacity:1;transform:scale(1.15)}
+}
+.deal-fireworks {
+  position:absolute;
+  pointer-events:none;
+  width:218px;
+  left:49%;
+  top:3px;
+  transform:translateX(-50%);
+  opacity:.57;
+  overflow:visible;
+}
+.deal-launch {opacity:0}
+.season-home section:has(select)::after {
+  --sway:-12px;
+  opacity:.24;
+}
+.season-home section:has(select) h2 {color:#fff7dc}
+.season-home section:has(select) .title-accent {
+  color:#ffdf9f;
+  --title-gold:var(--champagne);
+}
+.season-home section:has(select) .title-accent::after {background:var(--champagne)}
+.season-home section:has(select) > div > div:first-child .title-accent::after {
+  font-size:.65em;
+  left:calc(100% + .05em);
+}
+.season-home section:has(select) p.text-gray-500 {color:#dce7f8}
+.season-home section:has(select) a.underline {color:#ffe0a1;text-underline-offset:3px}
+.season-home section:has(select) span.text-gray-700 {color:#fff}
+.season-home section:has(select) select {
+  background:#f9fbff;
+  color:#0b2654;
+  border-color:#f0d394;
+}
+.season-home section:has(select) button.rounded-full.shrink-0 {
+  background:#173966e8;
+  border-color:#9fb9d369;
+  color:#f4f8ff;
+  transition:color .2s,background-color .2s,border-color .2s;
+}
+.season-home section:has(select) button.rounded-full.shrink-0:first-child,
+.season-home section:has(select) button.rounded-full.shrink-0:hover {
+  background:var(--champagne);
+  border-color:#f5d284;
+  color:#0a2453;
+}
+.season-home section:has(select) a.rounded-2xl {border-color:#efd398}
+.season a.font-light>.absolute.left-2.rounded-md {
+  color:#fff;
+  background:linear-gradient(115deg,#8d122c 15%,#ab1935 40%,#be3952 50%,#a91534 65%);
+  background-size:230% 100%;
+  box-shadow:0 2px 7px #94143330,inset 0 0 0 1px #ffe2ac63;
+}
+.season a.font-light .h-7 {background:linear-gradient(90deg,#fff6e3,#fffdf7)}
+/* Some saved delivery labels were captured mid-transition. */
+.season a.font-light .h-7 > .w-full:only-child {opacity:1!important;transform:none!important}
+.season a.font-light .h-7 span {color:#704613}
+.season a.font-light h3 {color:#0e2750}
+.season a.font-light .items-baseline > span:first-child {color:#045c4b}
+.season a.font-light .line-through {color:#686868}
+.season a.font-light button {
+  background:var(--fir);
+  box-shadow:inset 0 0 0 1px #ffdf9747,0 2px 6px #07534120;
+}
+.season a.font-light button img {filter:brightness(0) saturate(100%) invert(90%) sepia(49%) saturate(692%) hue-rotate(316deg)}
+/* The two compact offer grids carry inline campaign colors in the snapshot. */
+.season .grid.rounded-3xl:has(a.font-light) {
+  background:linear-gradient(145deg,#f4f8ff,#e3ecfa 64%,#fff2d8)!important;
+  box-shadow:inset 0 0 0 1px #e1d9c6;
+}
+.season .grid.rounded-3xl a.font-light button {
+  background:linear-gradient(105deg,#102c55,#204c82)!important;
+}
+.season .grid.rounded-3xl a.font-light button[class*="primary-blue"] {
+  background:linear-gradient(105deg,#891e38,#aa2442)!important;
+}
+.season .grid.rounded-3xl a.font-light button svg {color:#ffe8ac}
+/* Blend the existing violet PC artwork into the storefront's deep blue. */
+.season .min-h-screen > div:has(img[alt="Assemble your PC"]) > .relative {
+  background:linear-gradient(120deg,#422668,#142d58 57%,#09213f)!important;
+}
+.season .min-h-screen > div:has(img[alt="Assemble your PC"]) button.rounded-full:first-child {
+  background:var(--champagne);
+  border-color:#e7cb91;
+  color:#20284a;
+}
+.season .min-h-screen > div:has(img[alt="Assemble your PC"]) a.underline {color:#ffe1a5}
+.season > .min-h-screen > div:last-child .block > .rounded-2xl {
+  background:linear-gradient(150deg,#fff 68%,#fffaf1);
+  border-color:#e6d9c4;
+}
+.season > .min-h-screen > div:last-child .absolute.top-4 > span {
+  color:#173258;
+  background:linear-gradient(115deg,#fff,#ffefce);
+  box-shadow:inset 0 0 0 1px #ecd7aa;
+}
+.season footer form button {background:var(--champagne);color:#112746}
+.season-home section:has(select) a.block>.bg-white {
+  border-color:#eadcc4;
+  background:linear-gradient(150deg,#fff 55%,#fff8eb);
+}
+/* Shared carousel controls on the homepage and catalog pages. */
+:where(.festive) button.rounded-full:not(.absolute,.fixed,.sticky):has(> :is(.lucide-chevron-left,.lucide-chevron-right)) {
+  position:relative;
+}
+:where(.festive) button.rounded-full:has(> :is(.lucide-chevron-left,.lucide-chevron-right)) {
+  display:inline-grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  padding:0;
+  flex-shrink:0;
+  background:radial-gradient(ellipse at 34% 12%,#19836b,#075844 65%,#03392e);
+  border:1px solid #d6ac64;
+  box-shadow:inset 0 0 0 1px #ffeba444,0 2px 5px #092f2526;
+  color:#fff1c4;
+  transition:box-shadow .25s,border-color .2s,opacity .25s,scale .2s;
+}
+:where(.festive) button.rounded-full:has(> :is(.lucide-chevron-left,.lucide-chevron-right))::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  width:17px;
+  height:13px;
+  top:-2px;
+  left:-2px;
+  background:url("./holly.svg?url") center/contain no-repeat;
+}
+:where(.festive) button.rounded-full:has(> .lucide-chevron-left)::after {
+  left:auto;
+  right:-2px;
+  transform:scaleX(-1);
+}
+.season button.absolute[aria-label="Scroll right"] {
+  right:8px;
+  translate:0 -50%;
+}
+:where(.festive) button.rounded-full > :is(.lucide-chevron-left,.lucide-chevron-right) {
+  width:20px;
+  height:20px;
+  color:inherit;
+  stroke-width:2.35;
+}
+:where(.festive) button.rounded-full:has(> :is(.lucide-chevron-left,.lucide-chevron-right)):disabled {
+  background:linear-gradient(135deg,#fffdf7,#f5f1e8);
+  color:#9daaa4;
+  opacity:1;
+  box-shadow:none;
+  border-color:#e7dbc4;
+  cursor:default;
+}
+:where(.festive) button.rounded-full:has(> :is(.lucide-chevron-left,.lucide-chevron-right)):disabled::after {
+  opacity:.42;
+}
+:where(.festive) button.rounded-full:has(> :is(.lucide-chevron-left,.lucide-chevron-right)):enabled:is(:hover,:focus-visible) {
+  box-shadow:inset 0 0 0 1px #ffeca878,0 3px 9px #073b3138;
+  border-color:#edc074;
+  scale:1.05;
+}
+.season-home section:has(select) :focus-visible {outline:2px solid #d59931;outline-offset:-3px}
+@media(hover:hover) {
+  .season a.font-light:has(>.aspect-square):hover {
+    translate:none;
+    border-color:#c99a46;
+    box-shadow:inset 0 0 0 1px #efc77f;
+  }
+  .season a.font-light:hover>.aspect-square img,
+  .season-home section:has(select) a.block:hover img {transform:scale(1.045)}
+  .season a.font-light:hover button {background:linear-gradient(115deg,#063f3a,#075c50);box-shadow:0 1px 8px #08785e40}
+  .season-home section:has(select) a.underline:hover {color:white}
+}
+@media(max-width:1050px) {
+  .deal-fireworks {width:152px;left:60%}
+}
+@media(min-width:640px) and (max-width:800px) {
+  .deal-fireworks {width:106px;left:70%}
+}
+@media(max-width:639px) {
+  .deal-fireworks {width:82px;left:68%;top:36px}
+  .season-home > .min-h-screen > section:nth-child(2) .group > .rounded-3xl::after {transform:scale(.8);transform-origin:top}
+}
+@media(max-width:365px) {
+  .deal-fireworks {width:60px;left:71%;top:48px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .season h2:hover .title-accent {animation:title-shine 1s ease-in-out forwards}
+  .season .title-accent::after {animation:title-glow 4.8s ease-in-out infinite}
+  .season button[aria-label*="WhatsApp"] .animate-ping::before,
+  .season-home > .min-h-screen > section:first-child > .grid::before,
+  .season-home > .min-h-screen > section:first-child > .grid::after,
+  .season-home section:has(select)::after {
+    animation:snow-fall var(--duration,4.5s) linear infinite,
+              snow-sway var(--wind,3s) ease-in-out infinite alternate;
+  }
+  .season-home > .min-h-screen > section:first-child > .grid::before {--duration:18s;--wind:6.7s;animation-delay:-7s,-2s}
+  .season-home > .min-h-screen > section:first-child > .grid::after {--duration:13s;--wind:5.3s;animation-delay:-3s,-4s}
+  .season-home section:has(select)::after {--duration:20s;--wind:7.3s;animation-delay:-6s,-2s}
+  .deal-fireworks :is(.deal-launch,.deal-rays,.deal-tips) {
+    animation:deal-rise 5.4s var(--start) infinite both;
+  }
+  .deal-fireworks .deal-rays {animation-name:deal-burst}
+  .deal-fireworks .deal-tips {animation-name:deal-sparkle}
+  .season a.font-light:is(:hover,:focus-visible) > .absolute.left-2 {animation:card-glint 1s ease-out}
+  .season-home section:has(select) a.font-light>.absolute.left-2,
+  .season > nav.sticky a[href="/pc-builder"] {animation:satin 8s ease-in-out infinite}
+}
+@keyframes title-glow {
+  0%,100% {opacity:.8;transform:scale(.85)}
+  50% {opacity:1;transform:scale(1)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .season * {transition-duration:0s!important;animation:none!important}
+}
+@keyframes snow-fall {
+  from {transform:translate3d(0,0,0)}
+  to {transform:translate3d(0,var(--fall),0)}
+}
+@keyframes snow-sway {
+  from {translate:calc(-1 * var(--sway)) 0}
+  to {translate:var(--sway) 0}
+}
+@keyframes title-shine {to {background-position:0 0,0 0}}
+@keyframes card-glint {50%{background-position:100% 50%}}
+@keyframes deal-rise {
+  0% {opacity:0;transform:translate(-4px,46px)}
+  5% {opacity:1}
+  15% {opacity:1;transform:translate(0,0)}
+  19%,100% {opacity:0;transform:translate(0,0)}
+}
+@keyframes deal-burst {
+  0%,14% {opacity:0;transform:scale(.04)}
+  17% {opacity:1;animation-timing-function:cubic-bezier(.17,.75,.24,1)}
+  31% {opacity:.93;transform:scale(1)}
+  50% {opacity:.7}
+  73%,100% {opacity:0;transform:translateY(7px) scale(1.12)}
+}
+@keyframes deal-sparkle {
+  0%,20% {opacity:0;transform:scale(.4)}
+  32% {opacity:1;transform:scale(1.04)}
+  40% {opacity:.85;transform:scale(1)}
+  77%,100% {opacity:0;transform:translateY(12px) scale(1.13)}
+}
+
+@keyframes satin {0%,60%,100%{background-position:0% 50%}85%{background-position:100% 50%}}
+
